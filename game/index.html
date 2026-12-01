@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — a survival game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="meter" title="Health">
+        <span class="meter-label">❤</span>
+        <div class="bar"><div id="hp-fill" class="fill hp"></div></div>
+        <span id="hp-num" class="meter-num">100</span>
+      </div>
+      <div class="meter" title="Hunger">
+        <span class="meter-label">🍖</span>
+        <div class="bar"><div id="hunger-fill" class="fill hunger"></div></div>
+        <span id="hunger-num" class="meter-num">100</span>
+      </div>
+      <div id="clock">
+        <span id="time-label">Day</span>
+        <div class="bar time"><div id="time-fill" class="fill timefill"></div></div>
+        <span>Day <b id="day-num">1</b></span>
+        <span>· Score <b id="score-num">0</b></span>
+        <span>· 🐺 <b id="wolves-num">0</b></span>
+      </div>
+      <button id="mute-btn" class="hud-btn">Sound: on</button>
+    </div>
+
+    <div id="toast" class="fade"></div>
+
+    <div id="bottombar">
+      <div id="inventory">
+        <span class="slot" title="Wood — chop trees">🪵 <b id="inv-wood">0</b></span>
+        <span class="slot" title="Stone — mine rocks">🪨 <b id="inv-stone">0</b></span>
+        <span class="slot" title="Berries — pick bushes, eat with Q">🫐 <b id="inv-berry">0</b></span>
+        <span class="slot" title="Torches — light with F">🔥 <b id="inv-torch">0</b></span>
+      </div>
+      <div id="craft">
+        <button id="build-fire" class="craft-btn" title="Campfire: 5 wood + 3 stone (B)">🔥 Campfire</button>
+        <button id="build-shelter" class="craft-btn" title="Shelter: 10 wood + 4 stone (N)">⛺ Shelter</button>
+        <button id="craft-torch" class="craft-btn" title="Torch: 2 wood (F)">🕯️ Torch</button>
+        <button id="eat-btn" class="craft-btn" title="Eat a berry (Q)">🍇 Eat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="title" class="overlay">
+    <h1>EMBERVALE</h1>
+    <p class="tagline">One clearing. One axe. Survive the nights.</p>
+    <div class="howto">
+      <p><b>WASD / arrows</b> — move &nbsp;·&nbsp; <b>Mouse</b> — aim &nbsp;·&nbsp; <b>Click</b> — swing the axe</p>
+      <p>Chop <b>trees</b> for wood, mine <b>rocks</b> for stone, pick <b>berries</b> to eat.</p>
+      <p>Build a <b>campfire</b> before dark — wolves fear its light, and it heals you.</p>
+      <p>Raise a <b>shelter</b> to recover faster. Light a <b>torch</b> to see further at night.</p>
+      <p>Hunger drains always. Eat berries with <b>Q</b>. Survive as many days as you can.</p>
+    </div>
+    <button id="start-btn" class="big-btn">Start surviving</button>
+    <p class="hint">P pauses · R restarts after game over · the mute button is top right</p>
+    <p class="credit">An original game: Embervale, made for the make.fun best survival game bounty.</p>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <h1>Paused</h1>
+    <p>Press P or Esc to keep going.</p>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <h1>The wilds take you</h1>
+    <p>You survived <b id="final-days">0</b> night(s).</p>
+    <p>Score <b id="final-score">0</b> · wolves driven off <b id="final-kills">0</b></p>
+    <button id="restart-btn" class="big-btn">Try again (R)</button>
+  </div>
+</div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
